@@ -235,7 +235,7 @@ export default function AboutPage() {
               className="w-full h-auto rounded-lg"
               controls
               preload="none"
-              poster="/images/aboutpage/about_video.png"
+              poster="/images/aboutpage/about_videoo.png"
             >
               <source
                 src="/images/aboutpage/about_video.mp4"
