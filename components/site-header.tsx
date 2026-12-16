@@ -20,15 +20,16 @@ export default function SiteHeader() {
   };
 
   const getLinkClass = (href: string) =>
-    `relative group px-5 py-3 text-base font-bold transition-all ${
+    `relative group px-4 lg:px-5 py-3 text-base font-bold transition-all whitespace-nowrap ${
       pathname === href ? "text-blue-600" : "text-gray-800"
     }`;
 
   return (
     <div className="w-full fixed top-0 left-0 z-50">
+
       <nav className="flex flex-col w-full md:w-4/5 lg:w-3/5 xl:w-1/2 mx-auto bg-white/90 text-gray-800 rounded-b-2xl shadow-xl backdrop-blur-sm border-b border-gray-200">
 
-        <div className="flex items-center justify-between px-6 h-20">
+        <div className="flex items-center justify-between px-5 md:px-7 lg:px-8 xl:px-9 h-20">
 
           {/* Mobile Logo */}
           <Link
@@ -63,12 +64,12 @@ export default function SiteHeader() {
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:justify-center md:flex-1">
+          <div className="hidden md:flex md:items-center md:justify-between w-full">
 
             {/* Desktop Logo */}
             <Link
               href="/"
-              className="flex items-center px-6 text-blue-600 font-bold"
+              className="flex items-center shrink-0"
             >
               <div className="h-14 flex items-center">
                 <Image
@@ -82,25 +83,30 @@ export default function SiteHeader() {
               </div>
             </Link>
 
-            <Link href="/" className={getLinkClass("/")}>
-              <span>Home</span>
-              <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-            </Link>
+            {/* Navigation Links */}
+            <div className="flex items-center gap-1 lg:gap-2">
 
-            <Link href="/about" className={getLinkClass("/about")}>
-              <span>About Us</span>
-              <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-            </Link>
+              <Link href="/" className={getLinkClass("/")}>
+                <span>Home</span>
+                <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
+              </Link>
 
-            <Link href="/services" className={getLinkClass("/services")}>
-              <span>Services</span>
-              <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-            </Link>
+              <Link href="/about" className={getLinkClass("/about")}>
+                <span>About Us</span>
+                <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
+              </Link>
 
-            <Link href="/blog" className={getLinkClass("/blog")}>
-              <span>Blog</span>
-              <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-            </Link>
+              <Link href="/services" className={getLinkClass("/services")}>
+                <span>Services</span>
+                <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
+              </Link>
+
+              <Link href="/blog" className={getLinkClass("/blog")}>
+                <span>Blog</span>
+                <span className="absolute left-0 bottom-1 w-full h-0.5 bg-gradient-to-r from-blue-500 to-blue-700 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
+              </Link>
+
+            </div>
           </div>
         </div>
 
@@ -110,7 +116,9 @@ export default function SiteHeader() {
 
             <Link
               href="/"
-              className="text-gray-800 relative group px-5 py-3 text-base font-bold w-full text-center"
+              className={`relative group px-5 py-3 text-base font-bold w-full text-center ${
+                pathname === "/" ? "text-blue-600" : "text-gray-800"
+              }`}
               onClick={closeMenu}
             >
               <span>Home</span>
@@ -119,7 +127,9 @@ export default function SiteHeader() {
 
             <Link
               href="/about"
-              className="text-gray-800 relative group px-5 py-3 text-base font-bold w-full text-center"
+              className={`relative group px-5 py-3 text-base font-bold w-full text-center ${
+                pathname === "/about" ? "text-blue-600" : "text-gray-800"
+              }`}
               onClick={closeMenu}
             >
               <span>About Us</span>
@@ -128,7 +138,9 @@ export default function SiteHeader() {
 
             <Link
               href="/services"
-              className="text-gray-800 relative group px-5 py-3 text-base font-bold w-full text-center"
+              className={`relative group px-5 py-3 text-base font-bold w-full text-center ${
+                pathname === "/services" ? "text-blue-600" : "text-gray-800"
+              }`}
               onClick={closeMenu}
             >
               <span>Services</span>
@@ -137,7 +149,9 @@ export default function SiteHeader() {
 
             <Link
               href="/blog"
-              className="text-gray-800 relative group px-5 py-3 text-base font-bold w-full text-center"
+              className={`relative group px-5 py-3 text-base font-bold w-full text-center ${
+                pathname === "/blog" ? "text-blue-600" : "text-gray-800"
+              }`}
               onClick={closeMenu}
             >
               <span>Blog</span>
@@ -146,6 +160,7 @@ export default function SiteHeader() {
 
           </div>
         )}
+
       </nav>
     </div>
   );
